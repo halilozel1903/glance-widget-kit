@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Daybook</string>
+    <string name="widget_stat">Steps</string>
+    <string name="widget_stat_description">How far you walked this week</string>
+    <string name="widget_rings">Goals</string>
+    <string name="widget_rings_description">Three goals as rings</string>
+    <string name="widget_checklist">Today</string>
+    <string name="widget_checklist_description">Tasks to tick off</string>
+    <string name="widget_agenda">Agenda</string>
+    <string name="widget_agenda_description">What is planned next</string>
+    <string name="widget_heatmap">Reading</string>
+    <string name="widget_heatmap_description">Every day you read</string>
+    <string name="widget_actions">New</string>
+    <string name="widget_actions_description">Start something new</string>
+</resources>
