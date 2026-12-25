@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
@@ -54,7 +54,7 @@ fun GalleryApp(onAdd: (Showcase) -> Unit = {}, onShown: () -> Unit = {}) {
     }
     MaterialTheme(colors) {
         LazyColumn(
-            Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceDim),
+            Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
             contentPadding = WindowInsets.systemBars.asPaddingValues().let {
                 PaddingValues(top = it.calculateTopPadding() + 20.dp, bottom = it.calculateBottomPadding() + 32.dp)
             },
@@ -80,7 +80,7 @@ private fun Section(item: Showcase, onAdd: (Showcase) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Text(item.title, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleLarge)
-            FilledTonalButton({ onAdd(item) }) { Text("Add to home") }
+            Button({ onAdd(item) }) { Text("Add to home") }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp), Arrangement.spacedBy(16.dp)) {
             item.sizes.forEach { WidgetView(item.widget, it) }
