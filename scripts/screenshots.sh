@@ -29,7 +29,8 @@ wait_for_text() {
     sleep 1
   done
   echo "\"$1\" did not appear. This is on the screen:" >&2
-  adb exec-out cat /sdcard/window.xml | grep -oE ' text="[^"]+"' >&2 || true
+  show_screen problem >&2
+  adb logcat -d -t 500 "AndroidRuntime:E" "GlanceAppWidget:*" "*:S" >&2 || true
   exit 1
 }
 

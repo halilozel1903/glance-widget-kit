@@ -3,6 +3,9 @@ package io.github.halilozel1903.widgetkit.sample
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.glance.GlanceId
 import androidx.glance.GlanceTheme
@@ -69,13 +72,19 @@ class RingsWidget : DaybookWidget() {
 
 class ChecklistWidget : DaybookWidget() {
     @Composable
-    override fun Content() = ChecklistTemplate(
-        title = "Today",
-        items = Daybook(LocalContext.current).tasks,
-        onToggle = { actionRunCallback<ToggleTask>(actionParametersOf(ToggleTask.Id to it.id)) },
-        onAdd = openApp(),
-        onClick = openApp(),
-    )
+    override fun Content() {
+        // Glance keeps a widget running for a while after a change, and a second change only shows when it is state.
+        val context = LocalContext.current
+        val daybook = remember { Daybook(context) }
+        val tasks by remember { daybook.taskChanges }.collectAsState(daybook.tasks)
+        ChecklistTemplate(
+            title = "Today",
+            items = tasks,
+            onToggle = { actionRunCallback<ToggleTask>(actionParametersOf(ToggleTask.Id to it.id)) },
+            onAdd = openApp(),
+            onClick = openApp(),
+        )
+    }
 }
 
 class ToggleTask : ActionCallback {

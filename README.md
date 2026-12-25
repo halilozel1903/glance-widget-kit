@@ -96,6 +96,8 @@ RingsTemplate(
 **A checklist that works on the home screen**
 
 ```kotlin
+val tasks by repository.tasks.collectAsState(emptyList())
+
 ChecklistTemplate(
     title = "Today",
     items = tasks.map { ChecklistItem(it.id, it.text, it.isDone) },
@@ -110,6 +112,8 @@ class ToggleTask : ActionCallback {
     }
 }
 ```
+
+Collect the tasks as state, as above. Glance keeps a widget running for a while after a change, and a second change in that time doesn't show otherwise.
 
 **A habit**
 
