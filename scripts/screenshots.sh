@@ -6,6 +6,7 @@ source "$(dirname "$0")/screenshot-lib.sh"
 
 # find_text <text>: prints the middle of the first thing on the screen with exactly this text.
 find_text() {
+  adb shell rm -f /sdcard/window.xml
   adb shell uiautomator dump /sdcard/window.xml > /dev/null 2>&1 || return 1
   adb exec-out cat /sdcard/window.xml | python3 -c '
 import re, sys, xml.etree.ElementTree as tree
@@ -60,9 +61,33 @@ done
 adb shell input keyevent KEYCODE_HOME
 sleep 5
 export FRONT=launcher
+
+# go_to_page <text>: swipes through the home screen from its first page until the text is there.
+go_to_page() {
+  adb shell input keyevent KEYCODE_HOME
+  sleep 2
+  for page in 1 2 3 4 5; do
+    if find_text "$1" > /dev/null; then
+      echo "\"$1\" is on page $page"
+      return 0
+    fi
+    adb shell input swipe 900 1200 100 1200 200
+    sleep 2
+  done
+  echo "\"$1\" is on no page of the home screen." >&2
+  adb shell input keyevent KEYCODE_HOME
+  sleep 2
+  for page in 1 2 3 4; do
+    show_screen "page-$page" >&2
+    adb shell input swipe 900 1200 100 1200 200
+    sleep 2
+  done
+  exit 1
+}
+
+go_to_page "24 day streak"
 capture home-goals "24 day streak"
-adb shell input swipe 900 1200 100 1200 200
-sleep 3
+go_to_page "2 of 6"
 capture home-today "2 of 6"
 
 # The widget has to change without the app.
